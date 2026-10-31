@@ -4,6 +4,7 @@ bool seeking        = false;
 void RenderPlayer() {
     if (false
         or !S_Premium
+        or activeDevice is null
         or state.song.Length == 0
     ) {
         return;
