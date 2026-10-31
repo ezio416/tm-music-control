@@ -87,13 +87,16 @@ class State {
         }
 
         try {
-            context = string(json.Get("context")["uri"]);
+            context = json["context"]["uri"];
         } catch {
             context = "";
-            return;
         }
 
-        deviceId = string(json.Get("device")["id"]);
+        try {
+            deviceId = json["device"]["id"];
+        } catch {
+            deviceId = "";
+        }
 
         Json::Value@ _item = json.Get("item");
 
