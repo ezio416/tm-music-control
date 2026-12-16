@@ -700,7 +700,23 @@ class SpotifyToken : Token {
             or respCode < 200
             or respCode >= 400
         ) {
-            error("error refreshing Spotify token (" + respCode + "): " + req.String());
+            const string str = req.String();
+            error("error refreshing Spotify token (" + respCode + "): " + str);
+
+            if (str.Contains("revoked")) {
+                const string msg = "I'm sorry but Spotify revoked your token. Please find the 'Revoked Tokens' tab in "
+                    "the setup window.";
+                warn(msg);
+                UI::ShowNotification(
+                    PLUGIN_TITLE,
+                    msg,
+                    15000
+                );
+                warn("clearing access and refresh tokens");
+                access = refresh = "";
+                Save();
+            }
+
             return;
         }
 

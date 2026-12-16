@@ -301,7 +301,7 @@ If you still want to proceed into the setup, open the 'Authorization' tab at the
                 "private playlists, otherwise you can only view your public ones. This permission is also needed to "
                 "check if a song is in your library. You will need to partially go through setup again to grant this "
                 "permission. Don't worry, you don't have to do everything over again! Just do steps \\$F801\\$G and "
-                "\\$F809-13\\$G in the 'Authorization' tab again and the new permission should be good to go. The "
+                "\\$F809-14\\$G in the 'Authorization' tab again and the new permission should be good to go. The "
                 "feature is currently limited to 50 playlists."
             );
 
@@ -320,7 +320,22 @@ If you still want to proceed into the setup, open the 'Authorization' tab at the
                 "do the following (again, \\$F0Fpurple text \\$Gmeans on the website):\n    - step 1\n    \\$F0F- click"
                 " the app you created\n    - click edit\n    - remove existing redirect URI\\$G\n    - step 6, but "
                 "\\$F0Fpaste it as a new URI right under where you removed the old one\n    - click \"Add\" then "
-                "\"Save\"\\$G\n    - click \"Unauthorize\" at the bottom\n    - steps 10-13"
+                "\"Save\"\\$G\n    - click \"Unauthorize\" at the bottom\n    - steps 9-14"
+            );
+
+            UI::EndTabItem();
+        }
+
+        if (true
+            and S_API == TokenType::Spotify
+            and UI::BeginTabItem("Revoked Tokens (0.10.0)")
+        ) {
+            UI::TextWrapped(
+                "Primarily due to piracy, Spotify keeps making changes to its API. Now, refresh tokens only last for 6 "
+                "months before being revoked. That means, unfortunately, that you have to go through some of the setup "
+                "process to get a new token every 6 months. Annoying. I wish there was something I could do.\n\nIn the "
+                "'Authorization' tab up top, do the following (again, \\$F0Fpurple text \\$Gmeans on the website):\n"
+                "    - step 1\n    \\$F0F- click the app you created\\$G\n    - steps 9-14"
             );
 
             UI::EndTabItem();
